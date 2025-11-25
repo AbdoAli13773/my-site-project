@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Site — Single File Multi‑Page</title>
+  <meta name="description" content="An attractive single-file multi-page site (index.html) with simple routing and interactive UI." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --radius:16px; --gap:20px; color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef3;background:linear-gradient(180deg,#071026 0%, #061427 60%);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:24px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#021024;box-shadow:0 6px 18px rgba(12,20,30,0.6)}
+    nav{display:flex;gap:10px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted)}
+    .nav-link.active{background:var(--glass);color:var(--accent)}
+    .cta{background:linear-gradient(90deg,#06b6d4,#7c3aed);padding:10px 14px;border-radius:12px;color:#021024;font-weight:700}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);}
+    h1{margin:0 0 8px 0;font-size:28px}
+    p.lead{margin:0;color:var(--muted);line-height:1.6}
+    .features{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+    .feature{display:flex;gap:12px;align-items:center}
+    .icon{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    .page{display:none;margin-top:22px}
+    .page.active{display:block}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .service{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .thumb{height:120px;border-radius:10px;background-size:cover;background-position:center}
+
+    form{display:grid;gap:10px}
+    input,textarea{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button{padding:10px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+
+    footer{margin-top:36px;text-align:center;color:var(--muted);padding:20px}
+
+    .row{display:flex;gap:12px;align-items:center}
+    .ml-auto{margin-left:auto}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .nav-link{display:none}
+      .logo{width:46px;height:46px}
+    }
+
+    .fade-up{opacity:0;transform:translateY(8px);animation:fadeUp .7s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    .light{--bg:#f7fafc;--card:#ffffff;--accent:#0ea5a4;--muted:#475569;color-scheme:light}
+    body.light{background:linear-gradient(180deg,#f7fbfc,#eef2ff)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="fade-up">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <div style="font-weight:700">My Site</div>
+          <div style="font-size:12px;color:var(--muted)">Attractive single-file multi-page UI</div>
+        </div>
+      </div>
+
+      <nav id="mainNav">
+        <a class="nav-link" href="#home" data-link>Home</a>
+        <a class="nav-link" href="#about" data-link>About</a>
+        <a class="nav-link" href="#services" data-link>Services</a>
+        <a class="nav-link" href="#gallery" data-link>Gallery</a>
+        <a class="nav-link" href="#contact" data-link>Contact</a>
+        <button id="themeBtn" title="Toggle theme" style="margin-left:8px;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04)">Theme</button>
+        <a class="cta" href="#contact" data-link style="margin-left:8px">Get Started</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <div class="card">
+            <h1>Welcome to My Site</h1>
+            <p class="lead">A sleek, responsive single-file website built for speed and easy customization. Navigate using the top menu or the buttons below.</p>
+
+            <div class="features">
+              <div class="feature"><div class="icon">🎨</div><div><strong>Beautiful Design</strong><div style="color:var(--muted);font-size:13px">Clean, modern visuals</div></div></div>
+              <div class="feature"><div class="icon">⚡</div><div><strong>Fast</strong><div style="color:var(--muted);font-size:13px">Single file — quick load</div></div></div>
+              <div class="feature"><div class="icon">📱</div><div><strong>Responsive</strong><div style="color:var(--muted);font-size:13px">Works great on mobile & desktop</div></div></div>
+            </div>
+
+            <div style="margin-top:18px;display:flex;gap:10px">
+              <a class="cta" href="#services" data-link>View Services</a>
+              <button id="openDemo" style="padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);font-weight:700">Live Demo</button>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card" style="height:100%;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center">
+              <div style="font-size:40px">🚀</div>
+              <div style="font-weight:700">Ready to launch</div>
+              <div style="color:var(--muted);text-align:center">Want different colors, logo, or to split into multiple files? I can adapt it for you.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="about" class="page">
+        <div class="card fade-up">
+          <h2>About</h2>
+          <p style="color:var(--muted)">Short project description — add team, vision, or story here.</p>
+          <div style="margin-top:14px" class="grid">
+            <div class="service">
+              <h3>Our Vision</h3>
+              <p style="color:var(--muted)">Deliver simple interfaces with excellent UX.</p>
+            </div>
+            <div class="service">
+              <h3>The Team</h3>
+              <p style="color:var(--muted)">Designer, developer, and content lead — each role clear.</p>
+            </div>
+            <div class="service">
+              <h3>Values</h3>
+              <p style="color:var(--muted)">Clarity, speed, and delightful experiences.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="page">
+        <div class="card fade-up">
+          <h2>Services</h2>
+          <p style="color:var(--muted)">Packages you can customize or expand on request.</p>
+          <div class="grid" style="margin-top:12px">
+            <div class="service">
+              <h3>UI Design</h3>
+              <p style="color:var(--muted)">Modern, accessible interfaces.</p>
+            </div>
+            <div class="service">
+              <h3>Front‑end Development</h3>
+              <p style="color:var(--muted)">Clean HTML/CSS/JS — easy to extend.</p>
+            </div>
+            <div class="service">
+              <h3>Deployment Pack</h3>
+              <p style="color:var(--muted)">Static export, simple hosting guide, basic SEO.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="page">
+        <div class="card fade-up">
+          <h2>Gallery</h2>
+          <p style="color:var(--muted)">Placeholder images — swap backgrounds as needed.</p>
+          <div class="gallery" style="margin-top:12px">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=800&q=60')"></div>
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1529651737248-91a0b0f5d9a4?w=800&q=60')"></div>
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=60')"></div>
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&q=60')"></div>
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=60')"></div>
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=60')"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="page">
+        <div class="card fade-up">
+          <h2>Contact</h2>
+          <p style="color:var(--muted)">Leave a message — this demo does not send real emails.</p>
+          <form id="contactForm">
+            <input id="name" placeholder="Your name" />
+            <input id="email" placeholder="Your email" />
+            <textarea id="message" rows="4" placeholder="Message"></textarea>
+            <div style="display:flex;gap:10px">
+              <button type="submit" class="cta">Send</button>
+              <button type="button" id="resetForm" style="background:transparent;border:1px solid rgba(255,255,255,0.04);">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="opacity:0.8">© <span id="year"></span> My Beautiful Site • Built as a single index.html</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple hash routing + nav highlight
+    const links = document.querySelectorAll('[data-link]');
+    const pages = document.querySelectorAll('.page');
+    function showPage(id){
+      pages.forEach(p=>p.classList.toggle('active', p.id===id));
+      links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
+      window.location.hash = '#'+id;
+    }
+    function handleHash(){
+      const id = (location.hash || '#home').replace('#','') || 'home';
+      const el = document.getElementById(id) || document.getElementById('home');
+      showPage(el.id);
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    window.addEventListener('hashchange', handleHash);
+    links.forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); const id = a.getAttribute('href').slice(1); showPage(id); }));
+    // init
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.getElementById('year').textContent = new Date().getFullYear();
+      handleHash();
+      // simple animations
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{ el.style.animationDelay = (i*120)+'ms'; });
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', ()=> document.body.classList.toggle('light') );
+
+    // Demo button
+    document.getElementById('openDemo').addEventListener('click', ()=> alert('This is a demo preview — replace with real demo or link.') );
+
+    // Contact form (demo only)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg) return alert('Please fill all fields.');
+      alert('Thanks '+name+'! (Demo) We received your message.')
+      form.reset();
+    });
+    document.getElementById('resetForm').addEventListener('click', ()=> form.reset());
+  </script>
+</body>
+</html>
